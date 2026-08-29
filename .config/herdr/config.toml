@@ -50,5 +50,5 @@ position = "bottom-right"
 [[keys.command]]
 key = "prefix+shift+o"
 type = "shell"
-command = "/home/gabrielrocha/.config/scripts/herdr-focus-blocked.sh"
+command = "/home/gabriel/.config/scripts/herdr-focus-blocked.sh"
 description = "focus next blocked agent"
