@@ -3,7 +3,7 @@
 Dotfiles for [Omarchy](https://omarchy.org/) (Arch + Hyprland).
 
 > **Branches**
-> - `master` — Debian/Ubuntu + i3 + X11. Paired with [`dev`](https://github.com/gabrielforster/dev).
+> - `ubuntu` — Debian/Ubuntu + i3 + X11. Paired with [`dev`](https://github.com/gabrielforster/dev).
 > - `omarchy` — this branch. Arch + Hyprland + Wayland. Paired with [`my-omarchy`](https://github.com/gabrielforster/my-omarchy).
 >
 > They intentionally diverge rather than sharing a common base: the WM, the
@@ -22,7 +22,7 @@ Dotfiles for [Omarchy](https://omarchy.org/) (Arch + Hyprland).
 - glow
 - personal scripts
 
-### What is gone compared to `master`
+### What is gone compared to `ubuntu`
 
 Omarchy ships Wayland-native replacements, so these are removed on this branch
 rather than ported:
@@ -37,7 +37,7 @@ rather than ported:
 
 Omarchy uses the XDG locations, so two files changed path:
 
-| `master` | `omarchy` |
+| `ubuntu` | `omarchy` |
 |---|---|
 | `.tmux.conf` | `.config/tmux/tmux.conf` |
 | `.gitconfig` | `.config/git/config` |
@@ -47,7 +47,7 @@ even though ghostty is the one in use.
 
 ## Setup
 
-Same bare-repo pattern as `master`, with the branch selected at clone time.
+Same bare-repo pattern as `ubuntu`, with the branch selected at clone time.
 
 1. Clone the repo
 
@@ -92,11 +92,18 @@ cd ~
 dotfiles submodule update --init --recursive
 ```
 
-4. Checkout to master branch on submodules
+4. Checkout the tracked branch on submodules
+
+`.gitmodules` pins both submodules to their `omarchy` branch, so this
+follows what is recorded rather than hardcoding a branch name:
 
 ```bash
-dotfiles submodule foreach 'git checkout master'
+dotfiles submodule foreach 'git checkout $(git config -f $toplevel/.gitmodules submodule.$name.branch)'
 ```
+
+The `zsh` submodule's `omarchy` branch carries the Arch/Wayland adaptations
+(mise, `wl-copy`, `hyprctl` keyboard layout); its `master` branch is still the
+Ubuntu/X11 version.
 
 5. Apply the Hyprland config
 
