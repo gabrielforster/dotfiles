@@ -16,6 +16,11 @@ navigate_pane_down      = "down"
 split_horizontal = "prefix+\""
 split_vertical = "prefix+%"
 
+# prefix+shift+g removes the worktree checkout (opens a confirmation).
+# It is new_worktree by default, so that binding is freed here.
+new_worktree = ""
+remove_worktree = "prefix+shift+g"
+
 cycle_pane_previous = ""
 next_agent = "prefix+tab"
 previous_agent = "prefix+shift+tab"
