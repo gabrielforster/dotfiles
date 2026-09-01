@@ -44,6 +44,12 @@ o.bind("SUPER + D", "Omarchy menu", "omarchy-menu toggle")
 hl.unbind("SUPER + P")
 o.bind("SUPER + P", "Screenshot region", "omarchy-capture-screenshot region")
 
+-- Pairs with SUPER + P above: same region select, but OCRs the selection to
+-- the clipboard instead of saving an image. SUPER + CTRL + PRINT still does it.
+-- WAS: Google Photos webapp (photos.google.com). Dropped.
+hl.unbind("SUPER + SHIFT + P")
+o.bind("SUPER + SHIFT + P", "Extract text (OCR) from screenshot", "omarchy-capture-text")
+
 -- i3: `$mod+Shift+space` floating toggle.
 -- WAS: Toggle top bar -> moved to SUPER + T (below).
 hl.unbind("SUPER + SHIFT + SPACE")
