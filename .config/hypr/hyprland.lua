@@ -33,3 +33,13 @@ require("default.hypr.toggles")
 -- The i3 `assign [class="Code"] $ws2` rule was dropped (VS Code no longer used).
 o.window("^([Dd]iscord)$", { workspace = "5 silent" })
 o.window("^([Ss]potify)$", { workspace = "10 silent" })
+
+
+-- Shared workspaces across monitors, undoing Omarchy 4.5's per-monitor
+-- workspaces. See ~/.config/hypr/workspaces.lua.
+require("hypr.workspaces")
+
+
+-- Pre-4.5 tiling behaviour (no border-drag resizing, scratchpad slide).
+-- See ~/.config/hypr/tiling.lua.
+require("hypr.tiling")

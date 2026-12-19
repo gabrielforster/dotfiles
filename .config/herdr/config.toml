@@ -20,7 +20,10 @@ split_vertical = "prefix+%"
 #   prefix+shift+g  new worktree     (herdr default)
 #   prefix+shift+d  remove worktree  (unbound by default; opens a confirmation)
 #   prefix+d        close workspace  (was prefix+shift+d)
-new_worktree = "prefix+shift+g"
+# Built-in new_worktree is unbound: on 0.9.0 it focuses the new worktree
+# server-side but the attached client keeps rendering the old workspace about
+# half the time. The popup command below creates it and lands the focus.
+new_worktree = ""
 remove_worktree = "prefix+shift+d"
 close_workspace = "prefix+d"
 
@@ -59,4 +62,15 @@ position = "bottom-right"
 key = "prefix+shift+o"
 type = "shell"
 command = "/home/gabriel/.config/scripts/herdr-focus-blocked.sh"
-description = "focus next blocked agent"
+description = "focus next waiting agent (blocked, then done)"
+
+# Replaces the built-in prefix+shift+g worktree dialog: prompts for a branch
+# name, then creates the worktree over the socket API with --focus so the
+# attached client actually switches to it.
+[[keys.command]]
+key = "prefix+shift+g"
+type = "popup"
+command = "/home/gabriel/.config/scripts/herdr-new-worktree.sh"
+description = "new worktree (focus follows)"
+width = "70%"
+height = "30%"

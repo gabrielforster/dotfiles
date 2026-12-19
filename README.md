@@ -1,10 +1,10 @@
-# .dotfiles — `omarchy` branch
+# .dotfiles — `master` branch
 
 Dotfiles for [Omarchy](https://omarchy.org/) (Arch + Hyprland).
 
 > **Branches**
-> - `ubuntu` — Debian/Ubuntu + i3 + X11. Paired with [`dev`](https://github.com/gabrielforster/dev).
-> - `omarchy` — this branch. Arch + Hyprland + Wayland. Paired with [`my-omarchy`](https://github.com/gabrielforster/my-omarchy).
+> - `i3` — Debian/Ubuntu + i3 + X11. Paired with [`dev`](https://github.com/gabrielforster/dev).
+> - `master` — this branch. Arch + Hyprland + Wayland. Paired with [`my-omarchy`](https://github.com/gabrielforster/my-omarchy).
 >
 > They intentionally diverge rather than sharing a common base: the WM, the
 > display server, the clipboard, the notification daemon and the launcher are
@@ -22,7 +22,7 @@ Dotfiles for [Omarchy](https://omarchy.org/) (Arch + Hyprland).
 - glow
 - personal scripts
 
-### What is gone compared to `ubuntu`
+### What is gone compared to `i3`
 
 Omarchy ships Wayland-native replacements, so these are removed on this branch
 rather than ported:
@@ -37,7 +37,7 @@ rather than ported:
 
 Omarchy uses the XDG locations, so two files changed path:
 
-| `ubuntu` | `omarchy` |
+| `i3` | `master` |
 |---|---|
 | `.tmux.conf` | `.config/tmux/tmux.conf` |
 | `.gitconfig` | `.config/git/config` |
@@ -47,69 +47,11 @@ even though ghostty is the one in use.
 
 ## Setup
 
-Same bare-repo pattern as `ubuntu`, with the branch selected at clone time.
-
-1. Clone the repo
-
-```bash
-cd ~
-```
-
-```bash
-git clone --bare --branch omarchy git@github.com:gabrielforster/dotfiles.git .dotfiles
-```
-
-2. Include the dotfiles alias in .zshrc
-
-```bash
-echo alias dotfiles=\"git --git-dir='$HOME'/.dotfiles --work-tree='$HOME'\" >> ~/.config/zsh/aliases.zsh
-```
-
-Avoid tracking files not in the repo.
-
-```bash
-dotfiles config status.showUntrackedFiles no
-```
-
-Move the files to their locations. **Omarchy ships its own versions of several
-of these** (`hypr/*.lua`, `ghostty/config`, `tmux/tmux.conf`, `herdr/config.toml`,
-`git/config`) — back those up first, because checkout will overwrite them:
-
-```bash
-for f in hypr ghostty tmux herdr git; do
-  [ -e ~/.config/$f ] && cp -r ~/.config/$f ~/.config/$f.omarchy-backup-$(date +%s)
-done
-```
-
-```bash
-dotfiles checkout
-```
-
-3. Install the submodules
-
-```bash
-cd ~
-dotfiles submodule update --init --recursive
-```
-
-4. Checkout the tracked branch on submodules
-
-`.gitmodules` pins both submodules to their `omarchy` branch, so this
-follows what is recorded rather than hardcoding a branch name:
-
-```bash
-dotfiles submodule foreach 'git checkout $(git config -f $toplevel/.gitmodules submodule.$name.branch)'
-```
-
-The `zsh` submodule's `omarchy` branch carries the Arch/Wayland adaptations
-(mise, `wl-copy`, `hyprctl` keyboard layout); its `master` branch is still the
-Ubuntu/X11 version.
-
-5. Apply the Hyprland config
-
-```bash
-hyprctl reload && hyprctl configerrors
-```
+Run `./run configs` in [my-omarchy](https://github.com/gabrielforster/my-omarchy)
+with GitHub SSH access. It installs this repository as a bare checkout at
+`~/.dotfiles` with home as the work tree. Zsh and Neovim follow `master`.
+The `i3` branch preserves the earlier X11 setup. The original `ubuntu` branch
+remains available for historical checkouts.
 
 ## Usage
 
