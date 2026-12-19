@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Toggle Superwhisper dictation language between English and Portuguese.
-# Bound to a tap of Left Alt in ~/.config/hypr/bindings.lua.
+# Bound to Super + Left Alt in ~/.config/hypr/bindings.lua.
 set -euo pipefail
 
 current=$(superwhisper general show | jq -r '.config.language')

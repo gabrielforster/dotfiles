@@ -238,9 +238,9 @@ if o.dictation_installed and o.dictation_installed() then
     "Stop dictation + unmute Discord", "omarchy-dictation stop; " .. mute .. " 0")
 end
 
--- Tap Left Alt (alone) to toggle Superwhisper between English and Portuguese.
--- Release bind: Hyprland skips it when another key was pressed during the
--- hold, so Alt + Tab, Alt + Space, etc. don't toggle. Non-consuming, so apps
--- still see Left Alt normally.
-o.bind("ALT + Alt_L", "Toggle Superwhisper language (EN/PT)", scripts .. "/superwhisper-toggle-language.sh",
-  { release = true, ignore_mods = true, non_consuming = true })
+-- Super + Left Alt toggles Superwhisper between English and Portuguese; the
+-- dictation-language bar widget shows which one is active. Release bind:
+-- Hyprland skips it when another key was pressed during the hold, so
+-- Super + Alt + <key> shortcuts don't toggle.
+o.bind("SUPER + Alt_L", "Toggle Superwhisper language (EN/PT)", scripts .. "/superwhisper-toggle-language.sh",
+  { release = true })
