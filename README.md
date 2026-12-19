@@ -54,9 +54,9 @@ cd ~
 dotfiles submodule update --init --recursive
 ```
 
-4. Checkout to master branch on submodules 
+4. Check out each submodule’s configured branch 
 ```bash
-dotfiles submodule foreach 'git checkout master'
+dotfiles submodule foreach 'git checkout "$(git config -f "$toplevel/.gitmodules" submodule.$name.branch)"'
 ```
 
 ## Usage
