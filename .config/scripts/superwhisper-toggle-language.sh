@@ -5,11 +5,11 @@ set -euo pipefail
 
 current=$(superwhisper general show | jq -r '.config.language')
 
+# No notification: the dictation-language bar widget shows the change.
 if [[ $current == pt* ]]; then
-  next=en label="English"
+  next=en
 else
-  next=pt label="Português (BR)"
+  next=pt
 fi
 
 superwhisper general set language "\"$next\"" >/dev/null
-notify-send -t 1500 -a Superwhisper "Superwhisper" "Dictation language: $label"
